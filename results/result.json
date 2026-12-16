@@ -1,0 +1,17 @@
+{
+ "name": "slam_scancontext",
+ "group": "SLAM",
+ "stage": "S-run",
+ "verdict": "pass",
+ "reason": "better than the trivial reference",
+ "metric": "AUROC near vs far",
+ "value": 1.0,
+ "chance": 0.5,
+ "first10_loss": null,
+ "last10_loss": null,
+ "gpu_h": 0.0,
+ "gpu": "0",
+ "seed": 777,
+ "date": "2026-12-16 09:31",
+ "notes": "38 pairs"
+}
