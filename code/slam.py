@@ -81,11 +81,12 @@ def odometry(model):
                 cfg = load_config(None, None, 100.0)
             if hasattr(cfg, "data"):
                 cfg.data.max_range = 100.0
+            cfg.data.deskew = False
             od = KissICP(cfg)
             est = []
             for i in range(n):
                 p = scan(seq, i).astype(np.float64)
-                od.register_frame(p, np.zeros(len(p)))
+                od.register_frame(p, np.linspace(0.0, 1.0, len(p)))
                 pose = getattr(od, "last_pose", None)
                 pose = pose if pose is not None else od.poses[-1]
                 est.append(np.asarray(pose)[:3, 3])
